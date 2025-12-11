@@ -1,4 +1,5 @@
-// Copy this file to config.js and update the API_BASE_URL
+// This file will be overwritten by userdata during deployment
+// For local development, copy this to config.js
 const CONFIG = {
-    API_BASE_URL: 'http://localhost:8080/api'
+    API_BASE_URL: '/api'  // Uses nginx reverse proxy
 };
