@@ -2,6 +2,10 @@ const API_BASE_URL = CONFIG.API_BASE_URL;
 
 // Load tasks on page load
 document.addEventListener('DOMContentLoaded', () => {
+    // Set today's date as default for limit date input
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('limitDateInput').value = today;
+
     loadTasks();
 });
 
@@ -42,6 +46,9 @@ document.getElementById('taskForm').addEventListener('submit', async (e) => {
 
         if (response.ok) {
             document.getElementById('taskForm').reset();
+            // Reset date to today after form reset
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('limitDateInput').value = today;
             loadTasks();
         } else {
             const errorText = await response.text();

@@ -93,6 +93,10 @@ body {
     transition: border-color 0.2s;
 }
 
+.form-group input[type="date"] {
+    width: 160px;
+}
+
 .form-group input:focus {
     outline: none;
     border-color: #666;
